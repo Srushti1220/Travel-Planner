@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-mountain-sun"></i>
+            Hidden Gems
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="planner.html">Trip Planner</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- PLANNER SECTION -->
+
+    <section class="container">
+
+        <h1>Plan Your Perfect Trip</h1>
+
+        <div class="planner-box">
+
+            <label>Budget</label>
+
+            <select id="budget">
+                <option value="">Select Budget</option>
+                <option value="low">₹1000 - ₹3000</option>
+                <option value="medium">₹3000 - ₹6000</option>
+                <option value="high">₹6000+</option>
+            </select>
+
+            <label>Trip Duration</label>
+
+            <select id="duration">
+                <option value="">Select Duration</option>
+                <option value="1">1 Day</option>
+                <option value="2">2 Days</option>
+                <option value="3">Weekend Trip</option>
+            </select>
+
+            <label>Activity Type</label>
+
+            <select id="activity">
+                <option value="">Select Activity</option>
+                <option value="waterfall">Waterfall</option>
+                <option value="trek">Trekking</option>
+                <option value="camping">Camping</option>
+                <option value="beach">Beach</option>
+            </select>
+
+            <button onclick="generateTrip()">
+                Generate Trip Plan
+            </button>
+
+            <div id="result"></div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h3>Hidden Gems Explorer</h3>
+        <p>Discover • Explore • Experience</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>s
