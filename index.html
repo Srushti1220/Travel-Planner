@@ -1,178 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hidden Gems Explorer</title>
-
-<link rel="stylesheet" href="style.css">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden Gems Explorer</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-
 <body>
 
-<!-- NAVBAR -->
-
-<nav class="navbar">
-    <div class="logo">
-        <i class="fa-solid fa-mountain-sun"></i>
-        Hidden Gems
-    </div>
-
-    <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="destinations.html">Destinations</a></li>
-        <li><a href="planner.html">Trip Planner</a></li>
-    </ul>
-</nav>
-
-<!-- HERO SECTION -->
-
-<section class="hero">
-
-    <div class="hero-content">
-
-        <h1>
-            Discover Hidden Places
-            Before They Become Famous
-        </h1>
-
-        <p>
-            Explore breathtaking destinations,
-            hidden waterfalls, secret valleys and
-            underrated travel experiences.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="destinations.html" class="btn">
-                Explore Places
-            </a>
-
-            <a href="planner.html" class="btn btn-outline">
-                Plan My Trip
-            </a>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-mountain-sun"></i>
+            Hidden Gems
         </div>
 
-    </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="planner.html">Trip Planner</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="wishlist.html" id="wishlistLink">Wishlist</a></li>
+        </ul>
 
-</section>
+        <div class="user-section">
 
-<!-- FEATURES -->
+            <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+            </button>
+            <a href="login.html" id="loginBtn" class="btn-nav">Login</a>
+            <span id="welcomeUser" style="display: none;"></span>
+            <button onclick="handleLogout()" id="logoutBtn" class="btn-nav btn-danger" style="display: none; padding: 6px 12px; font-size: 13px;">
+                Logout
+            </button>
+        </div>
+    </nav>
 
-<section class="features">
-
-    <h2>Why Choose Us?</h2>
-
-    <div class="feature-container">
-
-        <div class="feature-card">
-            <i class="fa-solid fa-location-dot"></i>
-            <h3>Hidden Locations</h3>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Hidden Gems</h1>
             <p>
-                Discover less crowded places that
-                most tourists never find.
+                Explore breathtaking off-beat destinations, hidden waterfalls, secret valleys, and underrated travel experiences in Maharashtra.
             </p>
-        </div>
-
-        <div class="feature-card">
-            <i class="fa-solid fa-wallet"></i>
-            <h3>Budget Friendly</h3>
-            <p>
-                Plan amazing trips without spending
-                too much money.
-            </p>
-        </div>
-
-        <div class="feature-card">
-            <i class="fa-solid fa-route"></i>
-            <h3>Smart Planner</h3>
-            <p>
-                Get personalized destination
-                recommendations instantly.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- FEATURED DESTINATIONS -->
-
-<section class="featured">
-
-    <h2>Featured Hidden Gems</h2>
-
-    <div class="places">
-
-        <div class="place-card">
-            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
-
-            <div class="place-info">
-                <h3>Devkund Waterfall</h3>
-                <p>Maharashtra</p>
+            <div class="hero-buttons">
+                <a href="destinations.html" class="btn">
+                    <i class="fa-solid fa-compass" style="margin-right: 8px;"></i> Explore Places
+                </a>
+                <a href="planner.html" class="btn btn-outline">
+                    <i class="fa-solid fa-route" style="margin-right: 8px;"></i> Plan My Trip
+                </a>
             </div>
         </div>
+    </section>
 
-        <div class="place-card">
-            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Why Choose Us?</h2>
+        <p class="section-subtitle">We bring you the absolute best off-the-radar natural wonders</p>
+        
+        <div class="feature-container">
+            <div class="feature-card">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <h3>Hidden Locations</h3>
+                <p>Discover secluded and uncrowded nature spots that generic tour guides never mention.</p>
+            </div>
 
-            <div class="place-info">
-                <h3>Naneghat Trek</h3>
-                <p>Pune</p>
+            <div class="feature-card">
+                <i class="fa-solid fa-wallet"></i>
+                <h3>Budget Friendly</h3>
+                <p>Calculate stay, food, transport, and adventure activity expenses effortlessly.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-brain"></i>
+                <h3>Smart AI Planner</h3>
+                <p>Take our interactive travel recommendation quiz and generate packing lists in seconds.</p>
             </div>
         </div>
+    </section>
 
-        <div class="place-card">
-            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b">
-
-            <div class="place-info">
-                <h3>Sandhan Valley</h3>
-                <p>Ahmednagar</p>
-            </div>
+    <!-- Featured Section -->
+    <section class="container">
+        <h2 class="section-title">Featured Hidden Gems</h2>
+        <p class="section-subtitle">Handpicked natural escapes for your next weekend escape</p>
+        
+        <div class="places" id="featuredContainer">
+            <!-- Dynamic Injection of Featured Cards -->
         </div>
+    </section>
 
-    </div>
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-box">
+            <h2>100+</h2>
+            <p>Unexplored Spots</p>
+        </div>
+        <div class="stat-box">
+            <h2>5k+</h2>
+            <p>Trips Planned</p>
+        </div>
+        <div class="stat-box">
+            <h2>12k+</h2>
+            <p>Community Reviews</p>
+        </div>
+    </section>
 
-</section>
+    <!-- Footer -->
+    <footer>
+        <h3>Hidden Gems Explorer</h3>
+        <p>Discover • Explore • Experience</p>
+    </footer>
 
-<!-- STATS -->
-
-<section class="stats">
-
-    <div class="stat-box">
-        <h2>100+</h2>
-        <p>Hidden Destinations</p>
-    </div>
-
-    <div class="stat-box">
-        <h2>500+</h2>
-        <p>Trips Planned</p>
-    </div>
-
-    <div class="stat-box">
-        <h2>50+</h2>
-        <p>Travel Guides</p>
-    </div>
-
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-
-    <h3>Hidden Gems Explorer</h3>
-
-    <p>
-        Discover • Explore • Experience
-    </p>
-
-</footer>
+    <!-- Project JS -->
+    <script src="destinations-data.js"></script>
+    <script src="local-storage-manager.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - Hidden Gems</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-mountain-sun"></i>
+            Hidden Gems
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="planner.html">Trip Planner</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="wishlist.html" class="active" id="wishlistLink">Wishlist</a></li>
+        </ul>
+
+        <div class="user-section">
+
+            <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+            </button>
+            <a href="login.html" id="loginBtn" class="btn-nav">Login</a>
+            <span id="welcomeUser" style="display: none;"></span>
+            <button onclick="handleLogout()" id="logoutBtn" class="btn-nav btn-danger" style="display: none; padding: 6px 12px; font-size: 13px;">
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <!-- Wishlist Container -->
+    <section class="container">
+        <h1 class="section-title">My Saved Destinations</h1>
+        <p class="section-subtitle">Manage your wishlist, explore specifics, and map out your next adventure</p>
+
+        <!-- Wishlist Grid -->
+        <div class="places" id="wishlistContainer">
+            <!-- Dynamic Injection of Saved Cards -->
+        </div>
+    </section>
+
+    <!-- Details Modal Placeholder -->
+    <div id="detailsModal" class="modal">
+        <!-- Dynamically filled by script.js -->
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Hidden Gems Explorer</h3>
+        <p>Discover • Explore • Experience</p>
+    </footer>
+
+    <!-- Project JS -->
+    <script src="destinations-data.js"></script>
+    <script src="local-storage-manager.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

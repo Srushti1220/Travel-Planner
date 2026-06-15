@@ -1,214 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hidden Destinations</title>
-
+    <title>Explore Hidden Destinations</title>
+    
     <link rel="stylesheet" href="style.css">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-
 <body>
 
-    <!-- NAVBAR -->
-
+    <!-- Navigation Bar -->
     <nav class="navbar">
-
-        <div class="logo">
+        <div class="logo" onclick="window.location.href='index.html'">
             <i class="fa-solid fa-mountain-sun"></i>
             Hidden Gems
         </div>
 
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="destinations.html" class="active">Destinations</a></li>
             <li><a href="planner.html">Trip Planner</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="wishlist.html" id="wishlistLink">Wishlist</a></li>
         </ul>
 
+        <div class="user-section">
+
+            <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+            </button>
+            <a href="login.html" id="loginBtn" class="btn-nav">Login</a>
+            <span id="welcomeUser" style="display: none;"></span>
+            <button onclick="handleLogout()" id="logoutBtn" class="btn-nav btn-danger" style="display: none; padding: 6px 12px; font-size: 13px;">
+                Logout
+            </button>
+        </div>
     </nav>
 
-    <!-- PAGE HEADER -->
-
+    <!-- Main Container -->
     <section class="container">
+        <h1 class="section-title">Explore Hidden Destinations</h1>
+        <p class="section-subtitle">Use the options below to filter by location, activity level, or seasonality</p>
 
-        <h1>Explore Hidden Destinations</h1>
-
-        <input
-            type="text"
-            id="search"
-            placeholder="Search destinations..."
-            onkeyup="searchPlaces()">
-
-        <!-- DESTINATION CARDS -->
-
-        <div class="places" id="placesContainer">
-
-            <!-- CARD 1 -->
-
-            <div class="place-card">
-
-                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
-
-                <div class="place-info">
-
-                    <h3>Devkund Waterfall</h3>
-
-                    <p>
-                        Hidden waterfall surrounded by forests.
-                    </p>
-
-                    <p><b>Location:</b> Raigad</p>
-
-                    <button onclick="savePlace('Devkund Waterfall')">
-                          Save
-                    </button>
-
+        <!-- Search and Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="search">Search</label>
+                    <input type="text" id="search" placeholder="Type name or location..." onkeyup="filterDestinations()">
                 </div>
-
-            </div>
-
-            <!-- CARD 2 -->
-
-            <div class="place-card">
-
-                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
-
-                <div class="place-info">
-
-                    <h3>Naneghat Trek</h3>
-
-                    <p>
-                        Ancient mountain pass with scenic views.
-                    </p>
-
-                    <p><b>Location:</b> Pune</p>
-
-                    <button onclick="savePlace('Naneghat Trek')">
-                         Save
-                    </button>
-
+                <div class="filter-group">
+                    <label for="filterType">Activity Type</label>
+                    <select id="filterType" onchange="filterDestinations()">
+                        <option value="all">All Types</option>
+                        <option value="waterfall">Waterfall</option>
+                        <option value="trek">Trekking</option>
+                        <option value="camping">Camping</option>
+                        <option value="beach">Beach</option>
+                        <option value="sightseeing">Sightseeing</option>
+                    </select>
                 </div>
-
-            </div>
-
-            <!-- CARD 3 -->
-
-            <div class="place-card">
-
-                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b">
-
-                <div class="place-info">
-
-                    <h3>Sandhan Valley</h3>
-
-                    <p>
-                        Popular adventure destination and canyon.
-                    </p>
-
-                    <p><b>Location:</b> Ahmednagar</p>
-
-                    <button onclick="savePlace('Sandhan Valley')">
-                         Save
-                    </button>
-
+                <div class="filter-group">
+                    <label for="filterBudget">Budget</label>
+                    <select id="filterBudget" onchange="filterDestinations()">
+                        <option value="all">All Budgets</option>
+                        <option value="low">Low (Under ₹2500)</option>
+                        <option value="medium">Medium (₹2500 - ₹4500)</option>
+                        <option value="high">High (₹4500+)</option>
+                    </select>
                 </div>
-
-            </div>
-
-            <!-- CARD 4 -->
-
-            <div class="place-card">
-
-                <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027">
-
-                <div class="place-info">
-
-                    <h3>Kaas Plateau</h3>
-
-                    <p>
-                        Valley of flowers in Maharashtra.
-                    </p>
-
-                    <p><b>Location:</b> Satara</p>
-
-                    <button onclick="savePlace('Kaas Plateau')">
-                         Save
-                    </button>
-
+                <div class="filter-group">
+                    <label for="filterLocation">Location</label>
+                    <select id="filterLocation" onchange="filterDestinations()">
+                        <option value="all">All Locations</option>
+                        <option value="Raigad">Raigad</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Ahmednagar">Ahmednagar</option>
+                        <option value="Satara">Satara</option>
+                        <option value="Lonavala">Lonavala</option>
+                    </select>
                 </div>
-
-            </div>
-
-            <!-- CARD 5 -->
-
-            <div class="place-card">
-
-                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e">
-
-                <div class="place-info">
-
-                    <h3>Rajmachi Fort</h3>
-
-                    <p>
-                        Historic fort with amazing trekking route.
-                    </p>
-
-                    <p><b>Location:</b> Lonavala</p>
-
-                    <button onclick="savePlace('Rajmachi Fort')">
-                         Save
-                    </button>
-
+                <div class="filter-group">
+                    <label for="filterSeason">Season</label>
+                    <select id="filterSeason" onchange="filterDestinations()">
+                        <option value="all">All Seasons</option>
+                        <option value="monsoon">Monsoon</option>
+                        <option value="winter">Winter</option>
+                        <option value="summer">Summer</option>
+                    </select>
                 </div>
-
             </div>
-
-            <!-- CARD 6 -->
-
-            <div class="place-card">
-
-                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
-
-                <div class="place-info">
-
-                    <h3>Harihareshwar Beach</h3>
-
-                    <p>
-                        Quiet beach perfect for peaceful trips.
-                    </p>
-
-                    <p><b>Location:</b> Raigad</p>
-
-                    <button onclick="savePlace('Harihareshwar Beach')">
-                         Save
-                    </button>
-
-                </div>
-
-            </div>
-
         </div>
 
+        <!-- Places Grid -->
+        <div class="places" id="placesContainer">
+            <!-- Dynamic Injection of Place Cards -->
+        </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- Details Modal Placeholder -->
+    <div id="detailsModal" class="modal">
+        <!-- Dynamically filled by script.js -->
+    </div>
 
+    <!-- Footer -->
     <footer>
-
         <h3>Hidden Gems Explorer</h3>
-
-        <p>
-            Discover • Explore • Experience
-        </p>
-
+        <p>Discover • Explore • Experience</p>
     </footer>
 
+    <!-- Project JS -->
+    <script src="destinations-data.js"></script>
+    <script src="local-storage-manager.js"></script>
     <script src="script.js"></script>
 
 </body>
-
 </html>

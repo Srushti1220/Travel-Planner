@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Hidden Gems</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body style="min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;">
+
+    <!-- Minimal Header -->
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-mountain-sun"></i>
+            Hidden Gems
+        </div>
+        <div class="user-section">
+            <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Register Box -->
+    <div class="auth-box">
+        <h2>Create Account</h2>
+        
+        <div id="errorAlert" style="display: none; background: #fee2e2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px; border-radius: 8px; font-size: 13px; margin-bottom: 15px; text-align: center;">
+            <!-- Error message will go here -->
+        </div>
+
+        <div class="filter-group" style="margin-bottom: 15px;">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your full name">
+        </div>
+
+        <div class="filter-group" style="margin-bottom: 15px;">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email">
+        </div>
+
+        <div class="filter-group" style="margin-bottom: 20px;">
+            <label for="password">Password (min. 6 characters)</label>
+            <input type="password" id="password" placeholder="Create a password">
+        </div>
+
+        <button onclick="submitRegister()" class="btn">
+            Register
+        </button>
+
+        <p>
+            Already have an account? 
+            <a href="login.html">Login here</a>
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Hidden Gems Explorer</h3>
+        <p>Discover • Explore • Experience</p>
+    </footer>
+
+    <!-- Project JS -->
+    <script src="destinations-data.js"></script>
+    <script src="local-storage-manager.js"></script>
+    
+    <script>
+        initTheme();
+        function initTheme() {
+            const savedTheme = localStorage.getItem("theme") || "light";
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark-theme");
+                document.getElementById("themeIcon")?.classList.replace("fa-moon", "fa-sun");
+            }
+        }
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle("dark-theme");
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+            document.getElementById("themeIcon")?.classList.replace(isDark ? "fa-moon" : "fa-sun", isDark ? "fa-sun" : "fa-moon");
+        }
+
+        async function submitRegister() {
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const errorAlert = document.getElementById("errorAlert");
+
+            if (!name || !email || !password) {
+                errorAlert.style.display = "block";
+                errorAlert.innerText = "Please fill in all inputs.";
+                return;
+            }
+
+            if (password.length < 6) {
+                errorAlert.style.display = "block";
+                errorAlert.innerText = "Password must be at least 6 characters long.";
+                return;
+            }
+
+            try {
+                errorAlert.style.display = "none";
+                await AuthManager.register(name, email, password);
+                alert("Account created successfully! Please login.");
+                window.location.href = "login.html";
+            } catch (err) {
+                errorAlert.style.display = "block";
+                errorAlert.innerText = err.message;
+            }
+        }
+    </script>
+
+</body>
+</html>

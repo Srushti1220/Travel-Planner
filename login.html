@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Hidden Gems</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body style="min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;">
+
+    <!-- Minimal Header -->
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-mountain-sun"></i>
+            Hidden Gems
+        </div>
+        <div class="user-section">
+            <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Login Box -->
+    <div class="auth-box">
+        <h2>Welcome Back</h2>
+        
+        <div id="errorAlert" style="display: none; background: #fee2e2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px; border-radius: 8px; font-size: 13px; margin-bottom: 15px; text-align: center;">
+            <!-- Error message will go here -->
+        </div>
+
+        <div class="filter-group" style="margin-bottom: 15px;">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="Enter your email">
+        </div>
+
+        <div class="filter-group" style="margin-bottom: 20px;">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password">
+        </div>
+
+        <button onclick="submitLogin()" class="btn">
+            Sign In
+        </button>
+
+        <p>
+            Don't have an account? 
+            <a href="register.html">Create one here</a>
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Hidden Gems Explorer</h3>
+        <p>Discover • Explore • Experience</p>
+    </footer>
+
+    <!-- Project JS -->
+    <script src="destinations-data.js"></script>
+    <script src="local-storage-manager.js"></script>
+    
+    <script>
+        // Inline theme switcher helper for auth pages
+        initTheme();
+        function initTheme() {
+            const savedTheme = localStorage.getItem("theme") || "light";
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark-theme");
+                document.getElementById("themeIcon")?.classList.replace("fa-moon", "fa-sun");
+            }
+        }
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle("dark-theme");
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+            document.getElementById("themeIcon")?.classList.replace(isDark ? "fa-moon" : "fa-sun", isDark ? "fa-sun" : "fa-moon");
+        }
+
+        async function submitLogin() {
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value.trim();
+            const errorAlert = document.getElementById("errorAlert");
+
+            if (!email || !password) {
+                errorAlert.style.display = "block";
+                errorAlert.innerText = "Please enter both email and password.";
+                return;
+            }
+
+            try {
+                errorAlert.style.display = "none";
+                await AuthManager.login(email, password);
+                alert("Login successful!");
+                window.location.href = "index.html";
+            } catch (err) {
+                errorAlert.style.display = "block";
+                errorAlert.innerText = err.message;
+            }
+        }
+    </script>
+
+</body>
+</html>
